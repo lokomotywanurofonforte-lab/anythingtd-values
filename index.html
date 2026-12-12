@@ -634,6 +634,12 @@ function drawgrid() {
 			tag.textContent = "UPD 2";
 			pic.appendChild(tag);
 		}
+		if (item.n.startsWith("Shiny ")) {
+			const tag = document.createElement("div");
+			tag.className = "tag ink";
+			tag.textContent = "\u2726 SHINY";
+			pic.appendChild(tag);
+		}
 		const name = document.createElement("h3");
 		name.className = "ink";
 		name.textContent = item.n;
