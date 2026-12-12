@@ -363,6 +363,7 @@ body { animation: drift 9s linear infinite; }
 					<button class="btn chip" type="button" data-kind="unit" aria-pressed="false">Units</button>
 					<button class="btn chip" type="button" data-kind="glove" aria-pressed="false">Gloves</button>
 					<button class="btn chip" type="button" data-kind="crate" aria-pressed="false">Crates</button>
+					<button class="btn chip" type="button" data-kind="shiny" aria-pressed="false">Shinies</button>
 				</div>
 				<select id="sort" aria-label="Sort">
 					<option value="rarity">Highest rarity</option>
@@ -601,7 +602,10 @@ function drawgrid() {
 	const grid = document.getElementById("grid");
 	const words = state.search.trim().toLowerCase();
 	const list = items.filter(function (item) {
-		if (state.kind !== "all" && item.k !== state.kind) return false;
+		const shiny = item.n.startsWith("Shiny ");
+		if (state.kind === "shiny") { if (!shiny) return false; }
+		else if (shiny) return false;
+		else if (state.kind !== "all" && item.k !== state.kind) return false;
 		if (state.rarity !== "all" && item.r !== state.rarity) return false;
 		if (!words) return true;
 		const labels = open(item) ? "O/C N/A" : trends[item.t] + " " + demands[item.d];
@@ -637,7 +641,7 @@ function drawgrid() {
 		if (item.n.startsWith("Shiny ")) {
 			const tag = document.createElement("div");
 			tag.className = "tag ink";
-			tag.textContent = "\u2726 SHINY";
+			tag.textContent = "\u2B50";
 			pic.appendChild(tag);
 		}
 		const name = document.createElement("h3");
